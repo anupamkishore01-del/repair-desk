@@ -109,7 +109,9 @@ def get_ticket(ticket_id: int, db: Session = Depends(get_db)):
         ticket = get_ticket_detail(db, ticket_id)
         return to_ticket_detail(ticket)
     except NotFoundError as exc:
-        raise HTTPException(status_code=404, detail={"code": "not_found", "message": str(exc)}) from exc
+        raise HTTPException(
+            status_code=404, detail={"code": "not_found", "message": str(exc)}
+        ) from exc
 
 
 @app.patch("/api/tickets/{ticket_id}", response_model=TicketDetailOut)
@@ -118,7 +120,9 @@ def patch_ticket(ticket_id: int, payload: TicketUpdateIn, db: Session = Depends(
         ticket = update_ticket_atomic(db, ticket_id, payload)
         return to_ticket_detail(ticket)
     except NotFoundError as exc:
-        raise HTTPException(status_code=404, detail={"code": "not_found", "message": str(exc)}) from exc
+        raise HTTPException(
+            status_code=404, detail={"code": "not_found", "message": str(exc)}
+        ) from exc
     except TransitionError as exc:
         raise HTTPException(
             status_code=422,
@@ -153,11 +157,17 @@ def quick_assign_ticket(ticket_id: int, payload: QuickAssignIn, db: Session = De
         ticket = update_ticket_atomic(db, ticket_id, update_payload)
         return to_ticket_detail(ticket)
     except NotFoundError as exc:
-        raise HTTPException(status_code=404, detail={"code": "not_found", "message": str(exc)}) from exc
+        raise HTTPException(
+            status_code=404, detail={"code": "not_found", "message": str(exc)}
+        ) from exc
     except TransitionError as exc:
         raise HTTPException(
             status_code=422,
-            detail={"code": exc.code, "message": exc.message, "allowed_next": list(exc.allowed_next)},
+            detail={
+                "code": exc.code,
+                "message": exc.message,
+                "allowed_next": list(exc.allowed_next),
+            },
         ) from exc
     except ConflictError as exc:
         raise HTTPException(

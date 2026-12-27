@@ -14,6 +14,7 @@ def _build_engine(database_url: str):
 
     # Enable foreign keys for SQLite so behavior matches PostgreSQL constraints.
     if database_url.startswith("sqlite"):
+
         @event.listens_for(engine, "connect")
         def _set_sqlite_pragma(dbapi_connection, _connection_record):
             cursor = dbapi_connection.cursor()

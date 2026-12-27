@@ -2,8 +2,8 @@ import os
 import tempfile
 from unittest.mock import patch
 
-from fastapi.testclient import TestClient
 import pytest
+from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import sessionmaker
 
@@ -134,7 +134,12 @@ def test_invalid_transition_and_handover_note_requirement(client: TestClient):
     # Missing handover_note fails
     missing_handover = client.patch(
         f"/api/tickets/{ticket['id']}",
-        json={"version": 3, "actor": "Alex Rivera", "status": "handed_back", "handover_note": "   "},
+        json={
+            "version": 3,
+            "actor": "Alex Rivera",
+            "status": "handed_back",
+            "handover_note": "   ",
+        },
     )
     assert missing_handover.status_code == 422
     assert missing_handover.json()["detail"]["code"] == "handover_note_required"
@@ -218,7 +223,9 @@ def test_rollback_of_ticket_and_history_on_failed_save(client: TestClient):
 
     # Simulate a database commit failure after the UPDATE and TicketHistory/RepairNote inserts.
     SessionLocal = client.session_factory  # type: ignore[attr-defined]
-    with patch("sqlalchemy.orm.session.Session.commit", side_effect=RuntimeError("simulated disk error")):
+    with patch(
+        "sqlalchemy.orm.session.Session.commit", side_effect=RuntimeError("simulated disk error")
+    ):
         with pytest.raises(RuntimeError, match="simulated disk error"):
             client.patch(
                 f"/api/tickets/{ticket_id}",
@@ -237,7 +244,9 @@ def test_rollback_of_ticket_and_history_on_failed_save(client: TestClient):
         assert db_ticket is not None
         assert db_ticket.version == before_version
         assert db_ticket.diagnosis == before_detail["diagnosis"]
-        history_rows = list(db.scalars(select(TicketHistory).where(TicketHistory.ticket_id == ticket_id)))
+        history_rows = list(
+            db.scalars(select(TicketHistory).where(TicketHistory.ticket_id == ticket_id))
+        )
         note_rows = list(db.scalars(select(RepairNote).where(RepairNote.ticket_id == ticket_id)))
         assert len(history_rows) == before_history_count
         assert len(note_rows) == before_notes_count

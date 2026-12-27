@@ -19,20 +19,34 @@ SEED_TICKETS = [
     {
         "ticket_ref": "RD-2026-001",
         "device": "Epson EB-982W Classroom Projector",
-        "issue": "Intermittent cooling fan rattle after 15 minutes; thermal warning blinks in Room 204.",
+        "issue": (
+            "Intermittent cooling fan rattle after 15 minutes; thermal "
+            "warning blinks in Room 204."
+        ),
         "owner_alias": "bio-av-desk",
         "technician": "Alex Rivera",
         "status": "diagnosing",
         "priority": "high",
-        "diagnosis": "Intake fan bearing draws spiky current when warm; dust filter partially clogged.",
+        "diagnosis": (
+            "Intake fan bearing draws spiky current when warm; dust filter " "partially clogged."
+        ),
         "handover_note": "",
         "days_ago": 3,
-        "notes": [("diagnosis", "Alex Rivera", "Tested on bench for 20 min; fan stalls briefly at 48C before restarting.")],
+        "notes": [
+            (
+                "diagnosis",
+                "Alex Rivera",
+                "Tested on bench for 20 min; fan stalls briefly at 48C before restarting.",
+            )
+        ],
     },
     {
         "ticket_ref": "RD-2026-002",
         "device": "Borrowed Lenovo 65W USB-C Power Adapter",
-        "issue": "Loaner charger returned with frayed strain relief near the USB-C plug; intermittent charging.",
+        "issue": (
+            "Loaner charger returned with frayed strain relief near the "
+            "USB-C plug; intermittent charging."
+        ),
         "owner_alias": "library-loan-04",
         "technician": "Priya Nair",
         "status": "awaiting_parts",
@@ -40,20 +54,38 @@ SEED_TICKETS = [
         "diagnosis": "Cable continuity drops when flexed 30 degrees; replacement OEM cord ordered.",
         "handover_note": "",
         "days_ago": 5,
-        "notes": [("parts", "Priya Nair", "Tagged out of loaner pool. Ordered replacement 65W USB-C lead from campus stores.")],
+        "notes": [
+            (
+                "parts",
+                "Priya Nair",
+                "Tagged out of loaner pool. Ordered replacement 65W USB-C lead from campus stores.",
+            )
+        ],
     },
     {
         "ticket_ref": "RD-2026-003",
         "device": "Samsung Galaxy Tab S9 FE (Field Kit #7)",
-        "issue": "Cracked digitizer glass and unresponsive lower-left touch zone; awaiting replacement screen assembly.",
+        "issue": (
+            "Cracked digitizer glass and unresponsive lower-left touch "
+            "zone; awaiting replacement screen assembly."
+        ),
         "owner_alias": "geo-field-team",
         "technician": "Sam Chen",
         "status": "awaiting_parts",
         "priority": "high",
-        "diagnosis": "Display panel intact, digitizer flex damaged at corner impact. Part #GH82-32901A on backorder.",
+        "diagnosis": (
+            "Display panel intact, digitizer flex damaged at corner "
+            "impact. Part #GH82-32901A on backorder."
+        ),
         "handover_note": "",
         "days_ago": 7,
-        "notes": [("parts", "Sam Chen", "ETA from vendor is Thursday afternoon; backed up field notes image.")],
+        "notes": [
+            (
+                "parts",
+                "Sam Chen",
+                "ETA from vendor is Thursday afternoon; backed up field notes image.",
+            )
+        ],
     },
     {
         "ticket_ref": "RD-2026-004",
@@ -71,15 +103,26 @@ SEED_TICKETS = [
     {
         "ticket_ref": "RD-2026-005",
         "device": "Rigol DS1054Z Oscilloscope (Bench 3)",
-        "issue": "Channel 2 BNC connector loose; trace drops out unless probe cable is held upward.",
+        "issue": (
+            "Channel 2 BNC connector loose; trace drops out unless probe " "cable is held upward."
+        ),
         "owner_alias": "ece-teaching-lab",
         "technician": "Jordan Lee",
         "status": "ready",
         "priority": "high",
-        "diagnosis": "Cold solder joint on CH2 BNC shield pin; reflowed and verified 1kHz square wave calibration.",
+        "diagnosis": (
+            "Cold solder joint on CH2 BNC shield pin; reflowed and "
+            "verified 1kHz square wave calibration."
+        ),
         "handover_note": "",
         "days_ago": 4,
-        "notes": [("diagnosis", "Jordan Lee", "Reflowed BNC ground tabs and checked compensation on all 4 channels.")],
+        "notes": [
+            (
+                "diagnosis",
+                "Jordan Lee",
+                "Reflowed BNC ground tabs and checked compensation on all 4 channels.",
+            )
+        ],
     },
     {
         "ticket_ref": "RD-2026-006",
@@ -102,10 +145,18 @@ SEED_TICKETS = [
         "technician": "Alex Rivera",
         "status": "handed_back",
         "priority": "normal",
-        "diagnosis": "Heatbreak PTFE liner slightly deformed; replaced nozzle and cleared heat-creep buildup.",
-        "handover_note": "Completed 2-hour PLA test cube with zero clicking; advised keeping enclosure door ajar for PLA.",
+        "diagnosis": (
+            "Heatbreak PTFE liner slightly deformed; replaced nozzle and "
+            "cleared heat-creep buildup."
+        ),
+        "handover_note": (
+            "Completed 2-hour PLA test cube with zero clicking; advised "
+            "keeping enclosure door ajar for PLA."
+        ),
         "days_ago": 9,
-        "notes": [("handover", "Alex Rivera", "Picked up by makerspace TA after 2-hour test print.")],
+        "notes": [
+            ("handover", "Alex Rivera", "Picked up by makerspace TA after 2-hour test print.")
+        ],
     },
     {
         "ticket_ref": "RD-2026-008",
@@ -115,7 +166,10 @@ SEED_TICKETS = [
         "technician": "Priya Nair",
         "status": "diagnosing",
         "priority": "normal",
-        "diagnosis": "Port pins visibly oxidized; cleaning with isopropyl and checking board-level CC line.",
+        "diagnosis": (
+            "Port pins visibly oxidized; cleaning with isopropyl and "
+            "checking board-level CC line."
+        ),
         "handover_note": "",
         "days_ago": 2,
         "notes": [],
@@ -141,7 +195,10 @@ SEED_TICKETS = [
         "technician": "Sam Chen",
         "status": "ready",
         "priority": "low",
-        "diagnosis": "EMR sensor grid connector partially unseated after stand adjustment; reseated and calibrated.",
+        "diagnosis": (
+            "EMR sensor grid connector partially unseated after stand "
+            "adjustment; reseated and calibrated."
+        ),
         "handover_note": "",
         "days_ago": 6,
         "notes": [],
@@ -167,8 +224,14 @@ SEED_TICKETS = [
         "technician": "Maya Patel",
         "status": "handed_back",
         "priority": "high",
-        "diagnosis": "Blown 440mA HRC fuse; replaced fuse and verified current accuracy across all ranges.",
-        "handover_note": "Replaced 440mA ceramic fuse, tested against bench reference source, returned to Physics TA.",
+        "diagnosis": (
+            "Blown 440mA HRC fuse; replaced fuse and verified current "
+            "accuracy across all ranges."
+        ),
+        "handover_note": (
+            "Replaced 440mA ceramic fuse, tested against bench reference "
+            "source, returned to Physics TA."
+        ),
         "days_ago": 11,
         "notes": [],
     },
@@ -193,7 +256,9 @@ SEED_TICKETS = [
         "technician": "Priya Nair",
         "status": "ready",
         "priority": "normal",
-        "diagnosis": "Swapped keyboard bezel assembly from spares stock; drift and key bounce resolved.",
+        "diagnosis": (
+            "Swapped keyboard bezel assembly from spares stock; drift and " "key bounce resolved."
+        ),
         "handover_note": "",
         "days_ago": 4,
         "notes": [],
@@ -232,7 +297,10 @@ SEED_TICKETS = [
         "technician": "Jordan Lee",
         "status": "diagnosing",
         "priority": "high",
-        "diagnosis": "Testing with known-good 230W PSU brick to isolate power rail droop vs NIC thermal fault.",
+        "diagnosis": (
+            "Testing with known-good 230W PSU brick to isolate power rail "
+            "droop vs NIC thermal fault."
+        ),
         "handover_note": "",
         "days_ago": 1,
         "notes": [],
@@ -245,8 +313,13 @@ SEED_TICKETS = [
         "technician": "Maya Patel",
         "status": "handed_back",
         "priority": "normal",
-        "diagnosis": "Cleaned pickup rollers and replaced worn separation pad; ran 30-page duplex test.",
-        "handover_note": "Separation pad replaced and rollers cleaned; reminded kiosk staff to use Tray 1 for cardstock.",
+        "diagnosis": (
+            "Cleaned pickup rollers and replaced worn separation pad; ran " "30-page duplex test."
+        ),
+        "handover_note": (
+            "Separation pad replaced and rollers cleaned; reminded kiosk "
+            "staff to use Tray 1 for cardstock."
+        ),
         "days_ago": 12,
         "notes": [],
     },
@@ -258,7 +331,10 @@ SEED_TICKETS = [
         "technician": "Alex Rivera",
         "status": "awaiting_parts",
         "priority": "normal",
-        "diagnosis": "ESD protection diode array on CH0 shorted to 3.3V rail; replacement SOT-23 array ordered.",
+        "diagnosis": (
+            "ESD protection diode array on CH0 shorted to 3.3V rail; "
+            "replacement SOT-23 array ordered."
+        ),
         "handover_note": "",
         "days_ago": 6,
         "notes": [],
@@ -284,7 +360,10 @@ SEED_TICKETS = [
         "technician": "Priya Nair",
         "status": "ready",
         "priority": "normal",
-        "diagnosis": "Compacted lint and dried lab residue cleared from USB-C receptacle; fast charging verified.",
+        "diagnosis": (
+            "Compacted lint and dried lab residue cleared from USB-C "
+            "receptacle; fast charging verified."
+        ),
         "handover_note": "",
         "days_ago": 3,
         "notes": [],
@@ -310,8 +389,13 @@ SEED_TICKETS = [
         "technician": "Jordan Lee",
         "status": "handed_back",
         "priority": "normal",
-        "diagnosis": "Cleared dried coffee residue from fader track and applied DeoxIT F5 fader lube.",
-        "handover_note": "Fader 1 cleaned and calibrated; tested 15-minute recording session with campus radio producer.",
+        "diagnosis": (
+            "Cleared dried coffee residue from fader track and applied " "DeoxIT F5 fader lube."
+        ),
+        "handover_note": (
+            "Fader 1 cleaned and calibrated; tested 15-minute recording "
+            "session with campus radio producer."
+        ),
         "days_ago": 14,
         "notes": [],
     },
@@ -323,7 +407,10 @@ SEED_TICKETS = [
         "technician": "Maya Patel",
         "status": "diagnosing",
         "priority": "urgent",
-        "diagnosis": "Confirmed fault follows AP across two known-good PoE+ injectors; inspecting TVS diode.",
+        "diagnosis": (
+            "Confirmed fault follows AP across two known-good PoE+ "
+            "injectors; inspecting TVS diode."
+        ),
         "handover_note": "",
         "days_ago": 1,
         "notes": [],

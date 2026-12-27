@@ -1,14 +1,14 @@
 """Database operations with atomic optimistic locking and transactional history."""
 
-from datetime import UTC, datetime
 import math
+from datetime import UTC, datetime
 
 from sqlalchemy import func, or_, select, update
 from sqlalchemy.orm import Session, selectinload
 
 from app.models import RepairNote, Ticket, TicketHistory
 from app.schemas import TicketCreateIn, TicketDetailOut, TicketUpdateIn
-from app.transitions import ALLOWED_TRANSITIONS, TransitionError, validate_transition
+from app.transitions import ALLOWED_TRANSITIONS, validate_transition
 
 
 class NotFoundError(Exception):
@@ -116,7 +116,9 @@ def _next_ticket_ref(db: Session) -> str:
 
 def create_ticket(db: Session, payload: TicketCreateIn) -> Ticket:
     now = datetime.now(UTC)
-    technician = payload.technician.strip() if payload.technician and payload.technician.strip() else None
+    technician = (
+        payload.technician.strip() if payload.technician and payload.technician.strip() else None
+    )
     initial_status = "assigned" if technician else "logged"
 
     ticket = Ticket(
@@ -246,7 +248,9 @@ def update_ticket_atomic(db: Session, ticket_id: int, payload: TicketUpdateIn) -
                 field_name=field_name,
                 old_value=old_val,
                 new_value=new_val,
-                note=payload.new_note.strip() if payload.new_note and payload.new_note.strip() else None,
+                note=payload.new_note.strip()
+                if payload.new_note and payload.new_note.strip()
+                else None,
                 changed_at=now,
             )
         )
